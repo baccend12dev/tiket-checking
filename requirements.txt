@@ -1,0 +1,4 @@
+python-dotenv
+requests
+streamlit
+protobuf>=6.33.0,<7.0.0
