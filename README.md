@@ -1,16 +1,16 @@
 # Silangit Flight Monitor
 
-Dashboard Streamlit ini menggunakan SerpApi Google Flights untuk mencari jadwal dan harga penerbangan satu arah dari Jakarta (CGK) ke Silangit (DTB) pada beberapa tanggal.
+Dashboard Streamlit ini menggunakan SerpApi Google Flights untuk mencari jadwal dan harga penerbangan satu arah pada beberapa tanggal. Pilihan bandara saat ini adalah Jakarta (CGK), Bandung (BDO), Medan (KNO), dan Silangit (DTB).
 
 ## Yang dilakukan aplikasi
 
-- Memeriksa tanggal 19–27 Desember 2026 (inklusif).
-- Mengirim satu pencarian SerpApi untuk setiap tanggal. Maksimal tiga pencarian dijalankan bersamaan.
+- Memungkinkan pemilihan rentang tanggal keberangkatan hingga maksimal 9 hari.
+- Mengirim satu pencarian SerpApi untuk setiap tanggal yang dipilih. Maksimal tiga pencarian dijalankan bersamaan.
 - Menampilkan jumlah jadwal, jumlah tanggal yang memiliki harga, dan harga terendah.
-- Menyaring hasil agar hanya jadwal langsung CGK–DTB yang ditampilkan.
+- Menyaring hasil agar hanya jadwal langsung antara bandara yang dipilih yang ditampilkan.
 - Menyediakan tautan untuk memeriksa jadwal lebih lanjut di Traveloka.
 
-Rentang tanggal saat ini ditentukan langsung di `app.py`, bukan melalui input dashboard. Untuk mengubahnya, sesuaikan daftar `days` dan pembentukan `date` di fungsi `check_flights`. Jika rentang melewati bulan atau tahun, ubah pembentukan tanggal agar menggunakan tanggal lengkap, bukan hanya nomor hari.
+Rentang tanggal dipilih langsung di dashboard. Default awal dimulai pada 19 Desember 2026 (atau hari ini jika tanggal tersebut sudah lewat), dengan rentang 9 hari. Pilihan tanggal sebelum hari ini tidak tersedia.
 
 ## Persiapan
 
@@ -66,8 +66,8 @@ Dashboard mengirim permintaan ke endpoint SerpApi `https://serpapi.com/search.js
 | Parameter | Fungsi |
 | --- | --- |
 | `engine=google_flights` | Memilih mesin pencarian Google Flights di SerpApi. |
-| `departure_id=CGK` | Bandara keberangkatan Jakarta (Soekarno–Hatta). |
-| `arrival_id=DTB` | Bandara tujuan Silangit. |
+| `departure_id` | Kode bandara keberangkatan yang dipilih: CGK, BDO, KNO, atau DTB. |
+| `arrival_id` | Kode bandara tujuan yang dipilih: CGK, BDO, KNO, atau DTB. |
 | `outbound_date` | Tanggal keberangkatan yang sedang diperiksa. |
 | `type=2` | Pencarian satu arah. |
 | `stops=1` | Membatasi pencarian API; aplikasi kemudian hanya menampilkan hasil dengan satu segmen penerbangan. |
