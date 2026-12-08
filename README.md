@@ -39,6 +39,16 @@ streamlit run app.py
 
 Streamlit akan menampilkan alamat lokal untuk membuka dashboard di browser. Jika muncul pesan API key tidak ditemukan, periksa nama variabel `SERPAPI_API_KEY` dan pastikan `.env` berada di folder yang sama dengan `app.py`.
 
+## Deploy ke Streamlit Community Cloud
+
+Hubungkan repositori GitHub ke Streamlit Community Cloud dan deploy `app.py`. Koneksi GitHub hanya menyediakan kode aplikasi; API key tetap harus ditambahkan secara terpisah di **App settings → Secrets**. Masukkan:
+
+```toml
+SERPAPI_API_KEY = "isi_api_key_serpapi_anda"
+```
+
+Simpan perubahan Secrets lalu restart aplikasi. Jangan menaruh API key di kode, commit ke GitHub, atau mengirimkannya melalui chat. Aplikasi membaca key dari Streamlit Secrets saat deploy dan dari `.env` saat dijalankan secara lokal.
+
 ## Menguji satu pencarian API
 
 Skrip `test_api.py` mengirim satu pencarian untuk tanggal 19 Desember 2026 dan mencetak status API, jumlah hasil, maskapai, nomor penerbangan, serta informasi keberangkatan dan kedatangan.

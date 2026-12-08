@@ -6,10 +6,16 @@ import streamlit as st
 from datetime import datetime, timezone, timedelta
 from concurrent.futures import ThreadPoolExecutor
 from dotenv import load_dotenv
+from streamlit.errors import StreamlitSecretNotFoundError
 
 load_dotenv()
 
-API_KEY = os.getenv("SERPAPI_API_KEY")
+API_KEY = os.getenv("SERPAPI_API_KEY", "").strip()
+if not API_KEY:
+    try:
+        API_KEY = st.secrets.get("SERPAPI_API_KEY", "").strip()
+    except StreamlitSecretNotFoundError:
+        pass
 
 st.set_page_config(
     page_title="Silangit Flight Monitor V2",
@@ -22,7 +28,11 @@ st.subheader("Jakarta (CGK) → Silangit (DTB)")
 st.caption("One Way | Nonstop | Economy | 1 Dewasa")
 
 if not API_KEY:
-    st.error("API key tidak ditemukan.")
+    st.error(
+        "API key SerpApi tidak ditemukan. Tambahkan "
+        "`SERPAPI_API_KEY` di Streamlit Cloud → App settings → Secrets, "
+        "atau isi di file `.env` saat menjalankan lokal."
+    )
     st.stop()
 
 
